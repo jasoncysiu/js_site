@@ -22,7 +22,8 @@ export type Content = {
     notes: string[]
     languages: { title: string; text: string }
     experience: string
-    jobs: { companies: CompanyId[]; role: string; years: string; text?: string }[]
+    /** `paper` is the label of the link to the research paper, shown after the text. */
+    jobs: { companies: CompanyId[]; role: string; years: string; text?: string; paper?: string }[]
   }
   photos: { title: string; description: string }
 }

@@ -31,7 +31,8 @@ const content: Content = {
     jobs: [
       { companies: ["heidi"], role: "亞太區 AI 前線部署負責人", years: "2024 年至今", text: "負責亞太區的 AI 部署工作。我在 A 輪階段加入，是企業團隊的早期成員之一。" },
       { companies: ["lvmh", "infineon"], role: "解決方案顧問", years: "2024 年 2 月至 10 月", text: "以合約形式負責數據分析和企業系統（ERP）的實施，從售前到交付。我就 SaaS 方案為兩家公司提供建議，支持它們在亞洲的策略擴張。" },
-      { companies: ["monash"], role: "技術業務分析師", years: "2024 年以前" },
+      { companies: ["monash"], role: "技術業務分析師", years: "2024 年以前", text: "負責企業系統（SAP ERP）的流程改善，以及使用 Power BI 進行數據分析。" },
+      { companies: ["monash"], role: "AI 研究員", years: "2024 年以前", text: "獲假期研究獎學金，研究用戶與智能手機應用程式中裝置端 AI 的互動。", paper: "閱讀論文" },
     ],
   },
   photos: { title: "照片", description: "Jason Siu 的照片。" },

@@ -31,7 +31,8 @@ const content: Content = {
     jobs: [
       { companies: ["heidi"], role: "AI forward deployment lead, APAC", years: "2024 to now", text: "Leading AI deployment work in APAC. I joined at Series A, as one of the early people in the enterprise team." },
       { companies: ["lvmh", "infineon"], role: "Solution consultant", years: "Feb to Oct 2024", text: "Contracted to implement data analytics and enterprise systems (ERP), from pre-sales to delivery. I advised both companies on SaaS for their strategic expansion in Asia." },
-      { companies: ["monash"], role: "Technical business analyst", years: "Before 2024" },
+      { companies: ["monash"], role: "Technical business analyst", years: "Before 2024", text: "Worked on process improvement in ERP (SAP) and data analytics in Power BI." },
+      { companies: ["monash"], role: "AI researcher", years: "Before 2024", text: "Researched how people interact with on-device AI in smartphone apps, on a vacation research scholarship.", paper: "Read the paper" },
     ],
   },
   photos: { title: "Photos", description: "Photos by Jason Siu." },

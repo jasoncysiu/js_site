@@ -6,6 +6,7 @@ export const links = {
   lvmh: "https://www.lvmh.com/",
   infineon: "https://www.infineon.com/",
   monash: "https://www.monash.edu/",
+  paper: "https://arxiv.org/abs/2307.00756v1",
   email: "mailto:jasoncysiu@gmail.com",
 }
 

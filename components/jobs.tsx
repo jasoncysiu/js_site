@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Company } from "@/components/company"
+import { links } from "@/content/site"
 import type { Content } from "@/content/types"
 import { byMouse, useHoverDelay, useMedia } from "@/lib/pointer"
 
@@ -38,7 +39,17 @@ export function Jobs({ jobs }: { jobs: Content["about"]["jobs"] }) {
                 <b>{job.role}</b>
                 <span className="years">{job.years}</span>
               </summary>
-              <p>{job.text}</p>
+              <p className="prose">
+                {job.text}
+                {job.paper && (
+                  <>
+                    {" "}
+                    <a className="out" href={links.paper} target="_blank" rel="noopener">
+                      {job.paper}
+                    </a>
+                  </>
+                )}
+              </p>
             </details>
           ) : (
             <div className="row">

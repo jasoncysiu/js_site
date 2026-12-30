@@ -31,7 +31,8 @@ const content: Content = {
     jobs: [
       { companies: ["heidi"], role: "Responsabile AI forward deployment, APAC", years: "Dal 2024 a oggi", text: "Guido i progetti di implementazione dell’AI nell’area APAC. Sono entrato in Heidi durante la fase Series A, tra le prime persone del team enterprise." },
       { companies: ["lvmh", "infineon"], role: "Solution consultant", years: "Da febbraio a ottobre 2024", text: "Incarico a contratto per implementare soluzioni di data analytics e sistemi aziendali (ERP), dalla prevendita alla consegna. Ho consigliato entrambe le aziende sul SaaS per la loro espansione strategica in Asia." },
-      { companies: ["monash"], role: "Technical business analyst", years: "Prima del 2024" },
+      { companies: ["monash"], role: "Technical business analyst", years: "Prima del 2024", text: "Mi sono occupato di miglioramento dei processi nell’ERP (SAP) e di data analytics con Power BI." },
+      { companies: ["monash"], role: "Ricercatore AI", years: "Prima del 2024", text: "Ho studiato l’interazione tra le persone e l’AI on-device nelle app per smartphone, con una borsa di ricerca.", paper: "Leggi l’articolo" },
     ],
   },
   photos: { title: "Foto", description: "Foto di Jason Siu." },
