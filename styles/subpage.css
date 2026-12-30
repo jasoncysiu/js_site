@@ -1,0 +1,312 @@
+/* About, Photos and Not found. Only applies inside .subpage. */
+.subpage {
+  --margin: clamp(3.25rem, 7vw, 8rem);
+  header {
+    padding: 2.5rem 2.25rem 2.25rem var(--margin);
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 0 0 2.8rem 0;
+  }
+  .back {
+    font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  h1 {
+    margin: 5rem 0 0 -0.04em;
+    font-size: min(13vw, 24vh);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.012em;
+  }
+  .back {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .back svg {
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.4em;
+    vertical-align: -0.06em;
+  }
+  :lang(zh) h1 {
+    letter-spacing: 0;
+  }
+  @media (max-width: 56rem) {
+    header {
+      padding: 1.75rem 1.25rem 1.5rem 1.5rem;
+      border-radius: 0 0 2.4rem 0;
+    }
+    h1 {
+      margin-top: 3rem;
+    }
+  }
+}
+
+.about-page {
+  main {
+    max-width: calc(72.75rem + var(--margin));
+    padding: 3.5rem 2.25rem 5rem var(--margin);
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 34rem);
+    gap: 3rem;
+    align-items: center;
+  }
+  figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #d5dcea;
+  }
+  figcaption {
+    position: absolute;
+    left: 1rem;
+    top: 0.8rem;
+    color: var(--soft);
+  }
+  figure img {
+    object-fit: cover;
+  }
+  .intro p {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .intro p + p {
+    margin-top: 1rem;
+  }
+  h2 {
+    display: inline-block;
+    margin: 4rem 0 1rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.4rem;
+  }
+  /* experience: the blue About line from the home page, one stop per job */
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16.5rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+    padding-left: 3.5rem;
+  }
+  .companies {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 0.5rem;
+  }
+  .company {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 3.4rem;
+    white-space: nowrap;
+    font-weight: 800;
+  }
+  .company + .company {
+    margin-top: -0.6rem;
+  }
+  .company img {
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid #d5dcea;
+    border-radius: 0.4rem;
+  }
+  .company span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .out::after {
+    content: "\a0\2197\fe0e";
+    font-weight: 600;
+  }
+  .company:hover span {
+    text-decoration-thickness: 2px;
+  }
+  li::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: var(--blue);
+  }
+  li:first-child::after {
+    top: 1.7rem;
+  }
+  li:last-child::after {
+    bottom: auto;
+    height: 1.7rem;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 0.95rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.27rem solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+  }
+  li:has(summary:hover)::before,
+  li:has([open])::before {
+    background: var(--blue);
+  }
+  summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1.5rem;
+    padding: 0.9rem 0;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary b {
+    font-weight: 800;
+  }
+  .years {
+    color: var(--soft);
+  }
+  details p {
+    max-width: 36rem;
+    margin: 0;
+    padding: 0 0 1.25rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.2s ease,
+        content-visibility 0.2s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+  @media (max-width: 56rem) {
+    h1 {
+      font-size: 17vw;
+    }
+    main {
+      padding: 1.75rem 1.25rem 4rem 1.5rem;
+    }
+    .intro {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    figure {
+      max-width: 24rem;
+    }
+    .intro p {
+      font-size: 1.125rem;
+    }
+    h2 {
+      margin-top: 3rem;
+    }
+    li,
+    summary {
+      grid-template-columns: 1fr;
+    }
+    .companies {
+      padding-bottom: 0;
+    }
+    summary {
+      padding: 0.2rem 0 0.9rem;
+    }
+  }
+  /* same metro line and stops as the home page; + means it opens here */
+  li::before {
+    top: 1.06rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-width: 0.16rem;
+  }
+  li::after {
+    left: 0.375rem;
+    width: 0.5rem;
+  }
+  summary b::after {
+    content: "\a0+";
+  }
+  [open] > summary b::after {
+    content: "\a0\2212";
+  }
+}
+
+.photos-page {
+  main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 2.25rem var(--margin) 5rem;
+  }
+  figure {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #d5dcea;
+  }
+  figure:nth-child(even) {
+    background: #c3cde0;
+  }
+  figcaption {
+    position: absolute;
+    left: 1rem;
+    top: 0.8rem;
+    color: var(--soft);
+  }
+  img {
+    object-fit: cover;
+  }
+  @media (max-width: 56rem) {
+    h1 {
+      font-size: 20vw;
+    }
+    main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 1.25rem 1.25rem 4rem 1.5rem;
+    }
+  }
+}
+
+.not-found {
+  h1 {
+    font-size: min(11vw, 20vh);
+  }
+  main {
+    padding: 2.25rem 2.25rem 5rem var(--margin);
+    font-size: 1.25rem;
+  }
+  main a {
+    text-decoration: underline;
+  }
+  @media (max-width: 56rem) {
+    main {
+      padding: 1.25rem 1.25rem 4rem 1.5rem;
+    }
+  }
+}

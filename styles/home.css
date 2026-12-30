@@ -1,0 +1,664 @@
+/* Home page. Only applies inside .home. */
+.home {
+  /* --fs: name size. --text: how far titles sit from the line. */
+  --fs: min(13vw, 24vh);
+  --text: 2.75rem;
+  .book {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+    padding: 2.5rem 2.25rem 2.25rem 3.25rem;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 0 2.8rem 2.8rem 0;
+  }
+  .role {
+    font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    max-width: 13em;
+    text-wrap: balance;
+  }
+  h1 {
+    margin-left: -0.04em;
+    font-size: var(--fs);
+    font-weight: 800;
+    line-height: 0.82;
+    letter-spacing: -0.012em;
+  }
+
+  /* the job title fits on one line: --fit is its length in letters' widths (em) */
+  .role {
+    --fit: 14;
+    max-width: none;
+    container-type: inline-size;
+  }
+  .role:lang(zh) {
+    --fit: 12;
+  }
+  .role p {
+    font-size: clamp(0.85rem, calc(100cqw / var(--fit)), 2.5rem);
+    line-height: 1.5;
+    text-wrap: wrap;
+  }
+  .heidi {
+    padding-block: max(0.5em, 0.85rem);
+  }
+  .heidi span {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .heidi:hover span {
+    text-decoration-thickness: 3px;
+  }
+  .heidi {
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .heidi img {
+    width: 1.15em;
+    height: 1.15em;
+    margin-right: 0.35em;
+    border-radius: 0.22em;
+    vertical-align: -0.24em;
+  }
+  .about {
+    align-self: flex-start;
+    padding: 0.7rem 1.3rem;
+    border: 2px solid var(--cream);
+    border-radius: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .about:hover {
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .cover :focus-visible {
+    outline-color: var(--cream);
+  }
+  .page {
+    padding: 2.75rem 1.5rem 1.5rem 3.25rem;
+  }
+  section {
+    padding-bottom: 2rem;
+  }
+  section:last-child {
+    padding-bottom: 0;
+  }
+  .writing {
+    --c: var(--red);
+  }
+  .now {
+    --c: var(--blue);
+  }
+  .more {
+    --c: var(--green);
+  }
+  h2 {
+    display: inline-block;
+    padding: 0.3rem 0.7rem;
+    background: var(--c);
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    line-height: 1.4rem;
+  }
+  h2 button {
+    all: unset;
+    cursor: inherit;
+  }
+  ul {
+    margin-top: 0.6rem;
+  }
+  li {
+    position: relative;
+    padding: 0.4rem 0 0.45rem var(--text);
+  }
+  /* each section has its own line, from its first stop to its last */
+  li::after {
+    content: "";
+    position: absolute;
+    left: 0.4375rem;
+    top: 0;
+    bottom: 0;
+    width: 0.625rem;
+    background: var(--c);
+  }
+  li:first-child::after {
+    top: 1.1rem;
+  }
+  li:last-child::after {
+    bottom: auto;
+    height: 1.1rem;
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    pointer-events: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.27rem solid var(--ink);
+    border-radius: 50%;
+    background: #fff;
+  }
+  li b {
+    display: block;
+    font-weight: 600;
+  }
+  li small {
+    display: block;
+    color: var(--soft);
+    font-size: 1rem;
+  }
+  li:has(> a:hover)::before,
+  li:has(summary:hover)::before,
+  li:has([open])::before {
+    background: var(--c);
+  }
+  a:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  /* a stop opens in place: title first, the rest on click */
+  summary b {
+    display: inline;
+  }
+  summary {
+    display: block;
+    margin-left: calc(-1 * var(--text));
+    padding-left: var(--text);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "\a0+";
+    color: var(--soft);
+    font-weight: 600;
+  }
+  [open] > summary::after {
+    content: "\a0\2212";
+  }
+  .more-text {
+    max-width: 30rem;
+    padding: 0.35rem 0 0.5rem;
+  }
+  .more-text p + p {
+    margin-top: 0.35rem;
+  }
+  li .more-text small {
+    display: inline;
+    margin-right: 0.75rem;
+  }
+  .go {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  summary {
+    transition: color 0.2s;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.2s ease,
+        content-visibility 0.2s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+
+  /* short laptop windows: keep an open stop from pushing the name down */
+  @media (min-width: 56.01rem) and (max-height: 50rem) {
+    .page {
+      padding-top: 2rem;
+    }
+    section {
+      padding-bottom: 1.1rem;
+    }
+    li {
+      padding-block: 0.25rem 0.3rem;
+    }
+  }
+
+  /* laptop and up: each line runs left to right; narrower screens keep the vertical lines */
+  @media (min-width: 70rem) {
+    & {
+      --fs: min(10.4vw, 24vh);
+    }
+    .book {
+      grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    }
+    .page {
+      padding: 2.75rem 1.5rem 1.5rem 3rem;
+    }
+    section {
+      padding-bottom: 2.5rem;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 0.9rem;
+    }
+    .writing ul {
+      grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
+      padding-bottom: 7.5rem;
+    }
+    li {
+      padding: 2rem 1rem 0 0;
+    }
+    li::before {
+      top: 0;
+    }
+    li::after,
+    li:first-child::after {
+      left: 0.75rem;
+      right: -0.75rem;
+      top: 0.4375rem;
+      bottom: auto;
+      width: auto;
+      height: 0.625rem;
+    }
+    li:last-child::after {
+      display: none;
+    }
+    .now ul {
+      grid-template-columns: 2fr 2fr;
+    }
+    .now li {
+      padding-right: 1.5rem;
+    }
+    summary {
+      display: block;
+      margin: -2rem 0 0;
+      padding: 2rem 0 0;
+    }
+    summary::after {
+      content: "\a0+";
+    }
+    [open] > summary::after {
+      content: "\a0\2212";
+    }
+    summary b {
+      display: inline;
+    }
+    /* details open below their own title, in space kept free, so nothing moves */
+    details::details-content {
+      height: auto;
+      overflow: visible;
+      transition: none;
+    }
+    .more-text {
+      position: absolute;
+      left: 0;
+      top: 100%;
+      width: min(21rem, 200%);
+      padding: 0.5rem 0 0;
+    }
+  }
+
+  /* wide enough for the station: three lines branch out of it, on the page, never on the cover */
+  .map {
+    display: none;
+  }
+  @media (min-width: 74rem) {
+    & {
+      --fs: min(9vw, 24vh);
+    }
+    .book {
+      grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    }
+    .cover {
+      justify-content: center;
+    }
+    .role {
+      font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+    }
+    .page {
+      position: relative;
+      display: grid;
+      align-content: center;
+      padding: 1.5rem 2.5rem 1.5rem 13.5rem;
+    }
+    .now {
+      min-height: clamp(11rem, 30vh, 16.5rem);
+    }
+    .more-text {
+      width: min(21rem, 214%);
+    }
+    .go {
+      white-space: nowrap;
+    }
+    .map {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+    .map path {
+      fill: none;
+      stroke-width: 10;
+    }
+    .map rect {
+      fill: #fff;
+      stroke: var(--ink);
+      stroke-width: 4.5;
+    }
+    /* more posts further down the line */
+    .writing li:last-child::after {
+      display: block;
+      right: -1.5rem;
+      height: 0.625rem;
+      background: repeating-linear-gradient(90deg, var(--c) 0 0.625rem, transparent 0.625rem 1.0625rem);
+    }
+  }
+
+  /* a section shows its name first; hover or click grows its line and stops. Narrow screens show all of it */
+  @media (min-width: 74rem) {
+    section,
+    .now {
+      min-height: clamp(15.1rem, 33vh, 18rem);
+      padding-bottom: 1rem;
+    }
+    section:last-child {
+      min-height: 0;
+    }
+    h2 {
+      cursor: pointer;
+    }
+    h2 button::after {
+      content: "\a0\a0\2212";
+    }
+    .closed h2 button::after {
+      content: "\a0\a0+";
+    }
+    h2:has(:focus-visible) {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+    }
+    li::after {
+      transform-origin: left;
+    }
+    .closed li > * {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .closed li:not(:first-child)::before {
+      opacity: 0;
+    }
+    .closed li::after {
+      transform: scaleX(0);
+    }
+  }
+  /* a train leaves the station and each stop appears as it passes. --at and --ride come from branches.tsx */
+  @media (min-width: 74rem) and (prefers-reduced-motion: no-preference) {
+    section:not(.closed) li > * {
+      transition:
+        opacity 0.2s var(--at),
+        translate 0.25s var(--at) ease-out;
+    }
+    section:not(.closed) li::before {
+      transition:
+        opacity 0.1s var(--at),
+        scale 0.3s var(--at) cubic-bezier(0.3, 1.8, 0.5, 1),
+        background 0.15s;
+    }
+    section:not(.closed) li::after {
+      transition: transform var(--ride) linear var(--at);
+    }
+    .closed li > * {
+      translate: 0 -0.3rem;
+      transition:
+        opacity 0.12s,
+        visibility 0s 0.12s;
+    }
+    .closed li:not(:first-child)::before {
+      scale: 0.3;
+    }
+    .closed li::after {
+      transition: transform 0.12s;
+    }
+  }
+
+  /* what you can click: underlined = a link (arrow = leaves this site), bold with + = opens here, plain = only text */
+  li > b {
+    font-weight: 400;
+  }
+  li > a b {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--c);
+  }
+  li > a:hover b {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--ink);
+  }
+  .out::after {
+    content: "\a0\2197\fe0e";
+    font-weight: 600;
+  }
+  summary::after {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  /* phones: cover on top, only as tall as its content; name fills the width; rows sized for a thumb */
+  @media (max-width: 56rem) {
+    & {
+      --fs: min(calc((100vw - 2.9rem) / 3.3), 11rem);
+    }
+    .book {
+      display: block;
+    }
+    .cover {
+      gap: 1.75rem;
+      padding: 1.75rem 1.25rem 2.25rem 1.5rem;
+      border-radius: 0 0 2.4rem 0;
+    }
+    .page {
+      padding: 2.25rem 1.25rem 3rem 1.5rem;
+    }
+    li {
+      padding-block: 0;
+    }
+    summary,
+    li > a,
+    li > b {
+      padding-block: 0.6rem;
+    }
+    li > a {
+      display: block;
+    }
+    li::before {
+      top: 0.6rem;
+    }
+    li:first-child::after {
+      top: 1.35rem;
+    }
+    li:last-child::after {
+      height: 1.35rem;
+    }
+    .more-text {
+      padding: 0 0 0.6rem;
+    }
+    .go {
+      display: inline-block;
+      padding-block: 0.6rem;
+    }
+  }
+
+  /* metro map look: thinner lines, small stops with a fine navy ring */
+  li::before {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-width: 0.16rem;
+    margin-top: 0.125rem;
+  }
+  li::after {
+    left: 0.375rem;
+    width: 0.5rem;
+  }
+  .map path {
+    stroke-width: 8;
+  }
+  .map rect {
+    stroke-width: 2.6;
+  }
+  .map line {
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+  @media (min-width: 70rem) {
+    li::before {
+      margin-top: 0;
+    }
+    li::after,
+    li:first-child::after {
+      left: 0.625rem;
+      right: -0.625rem;
+      top: 0.375rem;
+      width: auto;
+      height: 0.5rem;
+    }
+    .writing li:last-child::after {
+      height: 0.5rem;
+      background: repeating-linear-gradient(90deg, var(--c) 0 0.5rem, transparent 0.5rem 0.875rem);
+    }
+  }
+  @media (min-width: 74rem) {
+    .page {
+      padding-left: 11.5rem;
+    }
+  }
+
+  /* the section you are in keeps its colour, the other two turn grey */
+  .page {
+    --off: #c3c8d4;
+    --off-label: #dce0e8;
+    --off-text: #4a546e;
+  }
+  h2,
+  li::before,
+  li::after {
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .map .track {
+    stroke: var(--off);
+  }
+  .map .line {
+    transition: opacity 0.2s;
+  }
+  .map .line.off {
+    opacity: 0;
+  }
+  .map.above {
+    z-index: 1;
+  }
+  .map .train {
+    stroke: #fff;
+    stroke-width: 3.5;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .map .line.run {
+      stroke-dasharray: 1;
+      animation: draw linear backwards;
+    }
+    .map .train {
+      animation: ride linear;
+    }
+  }
+  .page.focus section.off {
+    --c: var(--off);
+  }
+  .page.focus .off h2 {
+    background: var(--off-label);
+    color: var(--off-text);
+  }
+  .page.focus .off li::before {
+    border-color: #8d96aa;
+  }
+  button:disabled {
+    pointer-events: none;
+  }
+
+  .cover .lang {
+    margin-block: -0.9rem;
+  }
+  :lang(zh) .role {
+    letter-spacing: 0;
+  }
+  /* break Chinese lines at spaces, not inside a word */
+  :lang(zh) .role,
+  :lang(zh) .out {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  /* laptop: it sits at the foot of the cover, so it opens to the side */
+  @media (min-width: 74rem) {
+    .cover {
+      position: relative;
+    }
+    .cover .lang {
+      position: absolute;
+      left: 3.25rem;
+      bottom: 2rem;
+      margin: 0;
+    }
+    .cover .lang div {
+      top: auto;
+      bottom: 0;
+      left: calc(100% + 0.9rem);
+    }
+  }
+}
+
+/* large screens: the map grows with the window */
+@media (min-width: 100rem) and (min-height: 54rem) {
+  html:has(.home) {
+    font-size: 125%;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes ride {
+  from {
+    opacity: 1;
+    stroke-dashoffset: var(--from);
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: var(--to);
+  }
+}
