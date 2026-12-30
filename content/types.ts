@@ -17,7 +17,7 @@ export type Content = {
     name: string
     headline: string
     sub: string
-    /** Write a link as [text](name), where name is a key of `links` in site.ts. A list inside the list shows as bullet points. */
+    /** Write a link as [text](name), where name is a key of `links` in site.ts. Put {hk}, {it}, {au} or {monash} before [text] for a flag or logo. A list inside the list shows as bullet points. */
     story: (string | string[])[]
     /** Text before the Substack link, the link, and the text after it. */
     notes: string[]

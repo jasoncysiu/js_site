@@ -27,8 +27,8 @@ const content: Content = {
         "Ricavi ricorrenti annui da 1 a 50 milioni di dollari in due anni",
         "2,8 milioni di visite a settimana in 190 paesi",
       ],
-      "Ho passato l’infanzia a Hong Kong, dove tutto si muove in fretta e sta vicino. Un anno sabbatico a [Bassano del Grappa](bassanoIt), tra il 2016 e il 2017, mi ha fatto sembrare il mondo molto più grande. Mi ha mostrato che la stessa idea funziona in modo diverso in ogni luogo.",
-      "Ho studiato Computer Science alla Monash University, con indirizzo in Data Science e Business Information Systems e un minor in Economics. Attualmente vivo a Melbourne."
+      "Ho passato l’infanzia a {hk}[Hong Kong], dove tutto si muove in fretta e sta vicino. Un anno sabbatico a {it}[Bassano del Grappa](bassanoIt), tra il 2016 e il 2017, mi ha fatto sembrare il mondo molto più grande. Mi ha mostrato che la stessa idea funziona in modo diverso in ogni luogo.",
+      "Ho studiato Computer Science alla {monash}[Monash University], con indirizzo in Data Science e Business Information Systems e un minor in Economics. Attualmente vivo a {au}[Melbourne]."
     ],
     notes: ["Scrivo appunti sul campo su ", "Substack", " e spiego come costruire il caso, gestire sicurezza e approvazioni, inserirsi nell’ospedale, favorire l’adozione nel flusso di lavoro, andare oltre il progetto pilota e lavorare con i dirigenti."],
     languages: { title: "Lingue", text: "Inglese, cinese (cantonese, mandarino), italiano (B1)" },

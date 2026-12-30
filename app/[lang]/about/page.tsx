@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Flag } from "@/components/flag"
 import { Footer } from "@/components/footer"
 import { Jobs } from "@/components/jobs"
 import { PageHeader } from "@/components/page-header"
@@ -13,15 +14,23 @@ export async function generateMetadata(props: LangParams) {
   return pageMetadata(lang, "about", `${text.about.title}, Jason Siu`, text.about.description)
 }
 
-/** Turns [text](name) into a link. */
-function withLinks(line: string) {
-  return line.split(/(\[.+?\]\(\w+\))/).map((part, i) => {
-    const [, label, name] = part.match(/^\[(.+)\]\((\w+)\)$/) ?? []
+/** Turns [text](name) into a link, and {hk}[text] into a place name with its flag. */
+function richText(line: string) {
+  return line.split(/((?:\{\w+\})?\[.+?\](?:\(\w+\))?)/).map((part, i) => {
+    const [, flag, label, name] = part.match(/^(?:\{(\w+)\})?\[(.+)\](?:\((\w+)\))?$/) ?? []
     if (!label) return part
-    return (
-      <a key={i} className="out" href={links[name as keyof typeof links]} target="_blank" rel="noopener">
+    const text = name ? (
+      <a className="out" href={links[name as keyof typeof links]} target="_blank" rel="noopener">
         {label}
       </a>
+    ) : (
+      label
+    )
+    return (
+      <span key={i} className={flag && "place"}>
+        {flag && <Flag id={flag} />}
+        {text}
+      </span>
     )
   })
 }
@@ -45,11 +54,11 @@ export default async function About(props: LangParams) {
             <div className="prose">
               {about.story.map((block) =>
                 typeof block === "string" ? (
-                  <p key={block}>{withLinks(block)}</p>
+                  <p key={block}>{richText(block)}</p>
                 ) : (
                   <ul key={block[0]} className="points">
                     {block.map((point) => (
-                      <li key={point}>{withLinks(point)}</li>
+                      <li key={point}>{richText(point)}</li>
                     ))}
                   </ul>
                 ),

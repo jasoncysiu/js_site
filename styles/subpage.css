@@ -297,6 +297,22 @@
     left: 0.375rem;
     width: 0.5rem;
   }
+  .place {
+    white-space: nowrap;
+  }
+  .flag {
+    display: inline-block;
+    width: auto;
+    height: 0.85em;
+    margin: 0 0.3em 0 0.1em;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px #d5dcea;
+    vertical-align: -0.08em;
+  }
+  /* Chinese has no space before the flag */
+  :lang(zh) .flag {
+    margin-left: 0.3em;
+  }
   /* bullet points in the story: plain dots, without the metro line */
   .points {
     max-width: 42rem;

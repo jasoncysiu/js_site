@@ -27,8 +27,8 @@ const content: Content = {
         "$1 million to $50 million in annual recurring revenue in two years",
         "2.8 million patient visits a week across 190 countries",
       ],
-      "I grew up in Hong Kong, where everything moves fast and sits close together. A gap year in [Bassano del Grappa](bassanoEn), near Venice, Italy, in 2016 to 2017 made the world feel much bigger. It showed me that the same idea works differently in each place.",
-      "I studied Computer Science at Monash University, majoring in Data Science and Business Information Systems, minoring in Economics. I am currently based in Melbourne."
+      "I grew up in {hk}[Hong Kong], where everything moves fast and sits close together. A gap year in {it}[Bassano del Grappa](bassanoEn), near Venice, Italy, in 2016 to 2017 made the world feel much bigger. It showed me that the same idea works differently in each place.",
+      "I studied Computer Science at {monash}[Monash University], majoring in Data Science and Business Information Systems, minoring in Economics. I am currently based in {au}[Melbourne]."
     ],
     notes: ["I write field notes on ", "Substack", " about making the case, safety and approvals, fitting into the hospital, adoption in the workflow, scaling past the pilot and working with leaders."],
     languages: { title: "Languages", text: "English, Chinese (Cantonese, Mandarin), Italian (B1)" },
