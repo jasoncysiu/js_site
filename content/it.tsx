@@ -21,7 +21,7 @@ const content: Content = {
     story: [
       "La maggior parte degli ospedali ha provato un progetto pilota di AI. Molti meno ne hanno fatto una parte delle cure quotidiane. Il problema è raramente la tecnologia. I progetti si bloccano tra i team clinici, IT, acquisti e governance, e nessuno è responsabile del percorso verso l’uso quotidiano.",
       "Quel divario è il mio lavoro. Guido l’introduzione dell’AI clinica di Heidi nelle grandi organizzazioni, con personale clinico, IT ospedaliero e dirigenti, in Australia e nell’area APAC.",
-      "Sono entrato in Heidi Health nel 2024, durante la fase Series A, quando contava da 50 a 60 persone. Oggi Heidi è alla Series C, valutata 900 milioni di dollari USA, con più di 600 persone, e ha portato i ricavi ricorrenti annui da 1 a 50 milioni di dollari in due anni. Supporta 2,8 milioni di visite a settimana in 190 paesi.",
+      "Sono entrato in Heidi Health nel 2024, durante la fase [Series A](seriesA), quando contava da 50 a 60 persone. Oggi Heidi è alla Series C, valutata [900 milioni di dollari USA](seriesC), con più di 600 persone, e ha portato i ricavi ricorrenti annui da 1 a 50 milioni di dollari in due anni. Supporta 2,8 milioni di visite a settimana in 190 paesi.",
       "Ho passato l’infanzia a Hong Kong, dove tutto si muove in fretta e sta vicino. Un anno sabbatico a Bassano del Grappa, tra il 2016 e il 2017, mi ha fatto sembrare il mondo molto più grande. Mi ha mostrato che la stessa idea funziona in modo diverso in ogni luogo.",
       "Mi sono trasferito a Melbourne nel 2019 e ho studiato Computer Science alla Monash University, con doppio indirizzo in Data Science ed Enterprise Information Systems e un minor in Economics."
     ],

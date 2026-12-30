@@ -17,6 +17,7 @@ export type Content = {
     name: string
     headline: string
     sub: string
+    /** Write a link as [text](name), where name is a key of `links` in site.ts. */
     story: string[]
     /** Text before the Substack link, the link, and the text after it. */
     notes: string[]

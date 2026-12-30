@@ -31,7 +31,17 @@ export default async function About(props: LangParams) {
             <p className="sub">{about.sub}</p>
             <div className="prose">
               {about.story.map((line) => (
-                <p key={line}>{line}</p>
+                <p key={line}>
+                  {line.split(/(\[.+?\]\(\w+\))/).map((part, i) => {
+                    const [, label, name] = part.match(/^\[(.+)\]\((\w+)\)$/) ?? []
+                    if (!label) return part
+                    return (
+                      <a key={i} className="out" href={links[name as keyof typeof links]} target="_blank" rel="noopener">
+                        {label}
+                      </a>
+                    )
+                  })}
+                </p>
               ))}
               <p>
                 {before}

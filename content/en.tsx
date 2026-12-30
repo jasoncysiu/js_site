@@ -21,7 +21,7 @@ const content: Content = {
     story: [
       "Most hospitals have run an AI pilot. Far fewer have made one part of everyday care. The gap is rarely the technology. Rollouts stall between clinical, IT, procurement and governance teams, and no one owns the path to everyday use.",
       "That gap is my work. I lead enterprise rollouts of Heidi's clinical AI with clinicians, hospital IT and executives across Australia and APAC.",
-      "I joined Heidi Health in 2024 at Series A, when it had 50 to 60 people. Today Heidi is at Series C, valued at US$900M, with more than 600 people, scaling annual recurring revenue from $1 million to $50 million in two years. It supports 2.8 million patient visits a week across 190 countries.",
+      "I joined Heidi Health in 2024 at [Series A](seriesA), when it had 50 to 60 people. Today Heidi is at Series C, valued at [US$900M](seriesC), with more than 600 people, scaling annual recurring revenue from $1 million to $50 million in two years. It supports 2.8 million patient visits a week across 190 countries.",
       "I grew up in Hong Kong, where everything moves fast and sits close together. A gap year in Bassano del Grappa, Italy, in 2016 to 2017 made the world feel much bigger. It showed me that the same idea works differently in each place.",
       "I moved to Melbourne in 2019 and studied Computer Science at Monash University, double majors in Data Science & Enterprise Information Systems, minor in Economics."
     ],
