@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { href, type Lang, languages, langs } from "@/lib/languages"
 
-/** On the home page only: the other pages follow the language picked here. + opens the other three. */
+/** On the home page only: the other pages follow the language picked here. + opens a short line with one stop per language. */
 export function LanguageMenu({ lang }: { lang: Lang }) {
   const menu = useRef<HTMLDetailsElement>(null)
 
@@ -31,13 +31,17 @@ export function LanguageMenu({ lang }: { lang: Lang }) {
       <details ref={menu}>
         <summary>{languages[lang].name}</summary>
         <div>
-          {langs
-            .filter((l) => l !== lang)
-            .map((l) => (
+          {langs.map((l) =>
+            l === lang ? (
+              <span key={l} aria-current="true">
+                {languages[l].name}
+              </span>
+            ) : (
               <a key={l} lang={languages[l].code} hrefLang={languages[l].code} href={href(l)}>
                 {languages[l].name}
               </a>
-            ))}
+            ),
+          )}
         </div>
       </details>
     </nav>

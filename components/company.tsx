@@ -18,7 +18,7 @@ export type CompanyId = keyof typeof companies
 export function Company({ id }: { id: CompanyId }) {
   const { name, url, icon } = companies[id]
   return (
-    <a className="company" href={url}>
+    <a className="company" href={url} target="_blank" rel="noopener">
       <Image src={icon} alt="" sizes="3rem" loading="eager" />
       <span className="out">{name}</span>
     </a>

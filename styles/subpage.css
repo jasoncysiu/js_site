@@ -13,27 +13,23 @@
     letter-spacing: -0.02em;
   }
   h1 {
+    width: fit-content;
     margin: 5rem 0 0 -0.04em;
     font-size: min(13vw, 24vh);
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: -0.012em;
   }
-  .back {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.2em;
-  }
-  .back svg {
-    width: 0.8em;
-    height: 0.8em;
-    margin-right: 0.4em;
-    vertical-align: -0.06em;
-  }
   :lang(zh) h1 {
     letter-spacing: 0;
   }
+  footer {
+    padding: 0 2.5rem 2rem var(--margin);
+  }
   @media (max-width: 56rem) {
+    footer {
+      padding: 0 1.25rem 2rem 1.5rem;
+    }
     header {
       padding: 1.75rem 1.25rem 1.5rem 1.5rem;
       border-radius: 0 0 2.4rem 0;
@@ -51,9 +47,9 @@
   }
   .intro {
     display: grid;
-    grid-template-columns: minmax(0, 24rem) minmax(0, 34rem);
-    gap: 3rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 24rem) minmax(0, 40rem);
+    gap: 3.5rem;
+    align-items: start;
   }
   figure {
     position: relative;
@@ -80,6 +76,41 @@
   .intro p + p {
     margin-top: 1rem;
   }
+  .intro h2 {
+    display: block;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    font-size: 1.25rem;
+  }
+  .intro .sub {
+    color: var(--soft);
+  }
+  .intro .prose {
+    margin-top: 2rem;
+  }
+  .intro .prose p {
+    font-size: 1.125rem;
+  }
+  /* the photo stays in view while you read */
+  @media (min-width: 56.01rem) {
+    figure {
+      position: sticky;
+      top: 2.5rem;
+    }
+  }
+  .intro .headline {
+    font-size: 2.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .prose > p {
+    max-width: 42rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
   h2 {
     display: inline-block;
     margin: 4rem 0 1rem;
@@ -98,10 +129,10 @@
   }
   li {
     position: relative;
+    padding-left: 3.5rem;
     display: grid;
     grid-template-columns: 16.5rem minmax(0, 1fr);
     gap: 0 1.5rem;
-    padding-left: 3.5rem;
   }
   .companies {
     display: flex;
@@ -130,6 +161,15 @@
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
+  }
+  .prose a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    white-space: nowrap;
+  }
+  .prose a:hover {
+    text-decoration-thickness: 2px;
   }
   .out::after {
     content: "\a0\2197\fe0e";
@@ -171,19 +211,23 @@
   li:has([open])::before {
     background: var(--blue);
   }
-  summary {
+  summary,
+  .row {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 0 1.5rem;
     padding: 0.9rem 0;
-    cursor: pointer;
     list-style: none;
     transition: color 0.2s;
+  }
+  summary {
+    cursor: pointer;
   }
   summary::-webkit-details-marker {
     display: none;
   }
-  summary b {
+  summary b,
+  .row b {
     font-weight: 800;
   }
   .years {
@@ -227,13 +271,18 @@
       margin-top: 3rem;
     }
     li,
-    summary {
+    summary,
+    .row {
       grid-template-columns: 1fr;
+    }
+    .intro .headline {
+      font-size: 1.5rem;
     }
     .companies {
       padding-bottom: 0;
     }
-    summary {
+    summary,
+    .row {
       padding: 0.2rem 0 0.9rem;
     }
   }

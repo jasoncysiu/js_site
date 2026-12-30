@@ -1,4 +1,6 @@
 import Link from "next/link"
+import { Footer } from "@/components/footer"
+import { Glide } from "@/components/glide"
 import { LanguageMenu } from "@/components/language-menu"
 import { MetroMap } from "@/components/metro-map"
 import { getContent, type LangParams } from "@/content"
@@ -18,20 +20,29 @@ export default async function Home(props: LangParams) {
   return (
     <div className="home">
       <div className="book">
-        <header className="cover">
-          <h1>
-            Jason
-            <br />
-            Siu
-          </h1>
-          <div className="role">
-            <p>{text.role}</p>
-          </div>
-          <Link className="about" href={href(lang, "about")}>
-            {text.about.title}
-          </Link>
-          <LanguageMenu lang={lang} />
-        </header>
+        <Glide name="cover">
+          <header className="cover">
+            <h1>
+              Jason
+              <br />
+              Siu
+            </h1>
+            <div className="role">
+              <p>{text.role}</p>
+            </div>
+            <Link className="about" href={href(lang, "about")} transitionTypes={["nav-forward"]}>
+              <Glide name="about-title">
+                <span className="label">{text.about.title}</span>
+              </Glide>
+              <span className="arrow">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 10h15M11 3.5 17.5 10 11 16.5" />
+                </svg>
+              </span>
+            </Link>
+            <LanguageMenu lang={lang} />
+          </header>
+        </Glide>
         <MetroMap
           posts={await getPosts(lang)}
           links={links}
@@ -45,6 +56,7 @@ export default async function Home(props: LangParams) {
             email: text.email,
           }}
         />
+        <Footer />
       </div>
     </div>
   )

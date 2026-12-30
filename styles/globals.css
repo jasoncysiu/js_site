@@ -42,13 +42,18 @@ a {
   outline: 3px solid var(--blue);
   outline-offset: 4px;
 }
+footer {
+  color: var(--soft);
+  font-size: 1rem;
+  text-align: right;
+}
 @media (prefers-reduced-motion: no-preference) {
   :root {
     interpolate-size: allow-keywords;
   }
 }
 
-/* language menu: shows the current language, + opens the other three */
+/* language menu: shows the current language, + opens a short metro line, one stop per language */
 nav.lang.lang {
   position: relative;
   z-index: 5;
@@ -65,12 +70,21 @@ nav.lang.lang summary {
   cursor: pointer;
 }
 nav.lang.lang summary::after {
-  content: "\a0+";
+  content: "";
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-left: 0.4em;
   color: inherit;
-  font-weight: 800;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
 }
+/* the upright bar shrinks away: + becomes a minus */
 nav.lang.lang [open] > summary::after {
-  content: "\a0\2212";
+  background-size:
+    100% 2px,
+    2px 0;
 }
 nav.lang.lang details::details-content {
   height: auto;
@@ -88,12 +102,53 @@ nav.lang.lang div {
   background: var(--cream);
   color: var(--navy);
 }
-nav.lang.lang a {
+nav.lang.lang :is(a, span) {
+  --stop: 1.1rem;
+  position: relative;
   display: block;
-  padding: 0.65rem 1.1rem;
+  padding: 0.65rem 1.4rem 0.65rem 3.1rem;
   font-size: inherit;
   line-height: inherit;
   letter-spacing: 0;
+  white-space: nowrap;
+}
+nav.lang.lang span {
+  font-weight: 800;
+}
+/* the line, from the first stop to the last */
+nav.lang.lang :is(a, span)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--stop) + 0.375rem);
+  top: 0;
+  bottom: 0;
+  width: 0.5rem;
+  background: var(--blue);
+}
+nav.lang.lang div > :first-child::after {
+  top: 50%;
+}
+nav.lang.lang div > :last-child::after {
+  bottom: 50%;
+}
+nav.lang.lang :is(a, span)::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--stop);
+  top: calc(50% - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0.16rem solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+nav.lang.lang span::before,
+nav.lang.lang a:hover::before,
+nav.lang.lang a:active::before {
+  background: var(--blue);
+}
+nav.lang.lang a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;

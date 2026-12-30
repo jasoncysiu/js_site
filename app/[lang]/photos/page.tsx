@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
 import { getContent, type LangParams } from "@/content"
 import { pageMetadata } from "@/lib/metadata"
@@ -29,6 +30,7 @@ export default async function Photos(props: LangParams) {
           </figure>
         ))}
       </main>
+      <Footer />
     </div>
   )
 }

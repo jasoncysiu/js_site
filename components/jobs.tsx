@@ -17,7 +17,7 @@ export function Jobs({ jobs }: { jobs: Content["about"]["jobs"] }) {
         <li
           key={i}
           onPointerEnter={(e) => {
-            if (wide && e.pointerType === "mouse") hover.start(() => setOpen(i))
+            if (job.text && wide && e.pointerType === "mouse") hover.start(() => setOpen(i))
           }}
           onPointerLeave={hover.cancel}
         >
@@ -26,19 +26,26 @@ export function Jobs({ jobs }: { jobs: Content["about"]["jobs"] }) {
               <Company key={id} id={id} />
             ))}
           </div>
-          <details open={open === i}>
-            <summary
-              onClick={(e) => {
-                e.preventDefault()
-                // a mouse click must not close what the hover opened
-                setOpen(open === i && !(wide && byMouse(e)) ? null : i)
-              }}
-            >
+          {job.text ? (
+            <details open={open === i}>
+              <summary
+                onClick={(e) => {
+                  e.preventDefault()
+                  // a mouse click must not close what the hover opened
+                  setOpen(open === i && !(wide && byMouse(e)) ? null : i)
+                }}
+              >
+                <b>{job.role}</b>
+                <span className="years">{job.years}</span>
+              </summary>
+              <p>{job.text}</p>
+            </details>
+          ) : (
+            <div className="row">
               <b>{job.role}</b>
               <span className="years">{job.years}</span>
-            </summary>
-            <p>{job.text}</p>
-          </details>
+            </div>
+          )}
         </li>
       ))}
     </ul>

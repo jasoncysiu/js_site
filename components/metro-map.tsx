@@ -119,7 +119,7 @@ export function MetroMap({ posts, links, photosHref, text }: Props) {
                   <p>{p.summary}</p>
                   <p>
                     <small>{p.date}</small>{" "}
-                    <a className="go out" href={p.url}>
+                    <a className="go out" href={p.url} target="_blank" rel="noopener">
                       {text.readOnSubstack}
                     </a>
                   </p>
@@ -128,7 +128,7 @@ export function MetroMap({ posts, links, photosHref, text }: Props) {
             </li>
           ))}
           <li>
-            <a href={links.substack}>
+            <a href={links.substack} target="_blank" rel="noopener">
               <b className="out">{text.allPosts}</b>
             </a>
           </li>
@@ -136,9 +136,10 @@ export function MetroMap({ posts, links, photosHref, text }: Props) {
       )}
       {renderSection(
         "now",
-        text.now.map((item) => (
-          <li key={item}>
-            <b>{item}</b>
+        text.now.map(([label, line]) => (
+          <li key={label}>
+            <b>{label}</b>
+            <p>{line}</p>
           </li>
         )),
       )}
@@ -146,12 +147,12 @@ export function MetroMap({ posts, links, photosHref, text }: Props) {
         "more",
         <>
           <li>
-            <Link href={photosHref}>
+            <Link href={photosHref} transitionTypes={["nav-forward"]}>
               <b>{text.photos}</b>
             </Link>
           </li>
           <li>
-            <a href={links.linkedin}>
+            <a href={links.linkedin} target="_blank" rel="noopener">
               <b className="out">LinkedIn</b>
             </a>
           </li>
