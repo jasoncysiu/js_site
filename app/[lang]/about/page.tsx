@@ -13,6 +13,19 @@ export async function generateMetadata(props: LangParams) {
   return pageMetadata(lang, "about", `${text.about.title}, Jason Siu`, text.about.description)
 }
 
+/** Turns [text](name) into a link. */
+function withLinks(line: string) {
+  return line.split(/(\[.+?\]\(\w+\))/).map((part, i) => {
+    const [, label, name] = part.match(/^\[(.+)\]\((\w+)\)$/) ?? []
+    if (!label) return part
+    return (
+      <a key={i} className="out" href={links[name as keyof typeof links]} target="_blank" rel="noopener">
+        {label}
+      </a>
+    )
+  })
+}
+
 export default async function About(props: LangParams) {
   const { lang, text } = await getContent(props)
   const { about } = text
@@ -30,19 +43,17 @@ export default async function About(props: LangParams) {
             <p className="headline">{about.headline}</p>
             <p className="sub">{about.sub}</p>
             <div className="prose">
-              {about.story.map((line) => (
-                <p key={line}>
-                  {line.split(/(\[.+?\]\(\w+\))/).map((part, i) => {
-                    const [, label, name] = part.match(/^\[(.+)\]\((\w+)\)$/) ?? []
-                    if (!label) return part
-                    return (
-                      <a key={i} className="out" href={links[name as keyof typeof links]} target="_blank" rel="noopener">
-                        {label}
-                      </a>
-                    )
-                  })}
-                </p>
-              ))}
+              {about.story.map((block) =>
+                typeof block === "string" ? (
+                  <p key={block}>{withLinks(block)}</p>
+                ) : (
+                  <ul key={block[0]} className="points">
+                    {block.map((point) => (
+                      <li key={point}>{withLinks(point)}</li>
+                    ))}
+                  </ul>
+                ),
+              )}
               <p>
                 {before}
                 <a className="out" href={links.substack} target="_blank" rel="noopener">
