@@ -320,6 +320,13 @@
     font-size: 1.125rem;
     line-height: 1.5;
   }
+  /* the list stays close to its sentence; a wider gap then starts the personal part */
+  .prose > p:has(+ .points) {
+    margin-bottom: 0.5rem;
+  }
+  .intro .prose .points + p {
+    margin-top: 2.5rem;
+  }
   .points li {
     display: block;
     padding-left: 1.25rem;
