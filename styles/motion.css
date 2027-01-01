@@ -80,7 +80,8 @@
     background-size: 300% 4px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
+/* phones keep the page change: there the cover only gets shorter. On wider screens it crosses the page, so it is skipped */
+@media (prefers-reduced-motion: reduce) and (min-width: 56.01rem) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
